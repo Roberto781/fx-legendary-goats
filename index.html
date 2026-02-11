@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FX LEGENDARY GOATS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#000000,#1a1a1a);
+  color:white;
+  text-align:center;
+}
+.container {
+  padding:30px;
+}
+input {
+  padding:12px;
+  margin:10px;
+  width:80%;
+  border:none;
+  border-radius:8px;
+}
+button {
+  padding:12px 25px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  background:#00c853;
+  color:white;
+  font-weight:bold;
+}
+.card {
+  background:#222;
+  padding:20px;
+  border-radius:15px;
+  margin-top:20px;
+}
+.hidden {
+  display:none;
+}
+h1 {
+  margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="login">
+  <h1>FX LEGENDARY GOATS</h1>
+  <p>Private Access Only</p>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <br>
+  <button onclick="login()">Login</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<div class="container hidden" id="dashboard">
+  <h1>Welcome Goat King 🐐</h1>
+
+  <div class="card">
+    <h2>Signal Panel</h2>
+    <p>PAIR: EURUSD</p>
+    <p>TYPE: BUY</p>
+    <p>ENTRY: 1.0820</p>
+    <p>SL: 1.0790</p>
+    <p>TP: 1.0880</p>
+  </div>
+
+  <div class="card">
+    <h2>EA Controls</h2>
+    <button onclick="alert('EA Started')">Start EA</button>
+    <button onclick="alert('EA Stopped')" style="background:#d50000;">Stop EA</button>
+  </div>
+
+  <button onclick="logout()" style="margin-top:30px;background:#555;">Logout</button>
+</div>
+
+<script>
+function login() {
+  var user = document.getElementById("username").value;
+  var pass = document.getElementById("password").value;
+
+  if(user === "goatking" && pass === "987654") {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+  } else {
+    document.getElementById("error").innerText = "Invalid Username or Password";
+  }
+}
+
+function logout() {
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+}
+</script>
+
+</body>
+  </html>
+  
